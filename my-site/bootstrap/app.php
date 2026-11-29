@@ -45,6 +45,10 @@ return Application::configure(basePath: dirname(__DIR__))
         });
 
         $exceptions->render(function (\Throwable $e, Request $request) {
+
+            if (config('app.debug')) {
+                return null;
+            }
             if ($request->expectsJson() || $request->is('api/*')) {
                 return null;
             }

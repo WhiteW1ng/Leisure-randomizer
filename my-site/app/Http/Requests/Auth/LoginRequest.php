@@ -27,7 +27,7 @@ class LoginRequest extends FormRequest
         return hash_hmac('sha256', Str::lower(trim($value)), (string) config('app.key'));
     }
 
-    private function keys(): array
+    public function keys(): array
     {
         $account = $this->safeHash((string) $this->input('email', ''));
         $ip = $this->safeHash((string) $this->ip());
