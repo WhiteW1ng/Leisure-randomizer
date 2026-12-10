@@ -1,0 +1,11 @@
+$ php artisan test   # ПОСЛЕ исправлений
+  Tests:    88 passed (428 assertions)
+  Duration: 3.36s
+
+$ php artisan test tests/Feature/AiAuditTest.php
+  ✓ lar01 reject cannot overwrite a concurrent approve                   0.29s  
+  ✓ lar02 forgot password answers the same for known and unknown email   0.42s  
+  ✓ f01 csp weakened only by documented unsafe eval                      0.01s  
+  ✓ f02 f03 dep01 production env profile is safe                         0.01s  
+  ✓ dep02 every env variant is ignored except examples                   0.01s  
+  Tests:    5 passed (23 assertions)

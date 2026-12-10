@@ -1,0 +1,23 @@
+# чистая папка: только исходники из репозитория (без vendor, node_modules, .env, build, sqlite)
+$ php -v | head -1
+PHP 8.5.13 (cli) (built: Nov 20 2026 13:29:53) (NTS)
+$ composer install
+Installing dependencies from lock file (including require-dev)
+Generating optimized autoload files
+80 packages you are using are looking for funding.
+$ cp .env.example .env
+$ php artisan key:generate
+
+$ php artisan migrate --seed
+выполнено миграций+сидеров: 33
+$ npm ci && npm run build
+added 173 packages in 3s
+✓ built in 1.36s
+$ php artisan test
+  Tests:    88 passed (428 assertions)
+  Duration: 3.11s
+$ php artisan serve  +  curl
+GET / -> 200
+GET /login -> 200
+GET /register -> 200
+GET /catalog -> 200

@@ -1,0 +1,6 @@
+$ npm audit   # ДО (package-lock.json из репозитория)
+ws  8.0.0 - 8.22.2
+Severity: high
+1 high severity vulnerability
+$ npm audit   # ПОСЛЕ (ws 8.23.1)
+found 0 vulnerabilities

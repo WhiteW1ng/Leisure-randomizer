@@ -1,0 +1,13 @@
+$ php artisan test tests/Feature/AiAuditTest.php   # ДО исправлений (исходный код)
+  ⨯ lar01 reject cannot overwrite a concurrent approve                   0.20s  
+  ⨯ lar02 forgot password answers the same for known and unknown email   0.42s  
+  ✓ f01 csp weakened only by documented unsafe eval                      0.01s  
+  ⨯ f02 f03 dep01 production env profile is safe                         0.01s  
+  ⨯ dep02 every env variant is ignored except examples
+  Failed asserting that two strings are identical.
+  -'approved'
+  +'rejected'
+  Failed asserting that null is identical to 'We have emailed your password reset link.'.
+  Failed asserting that file "/home/claude/w/red/my-site/.env.production.example" exists.
+  Failed asserting that '*.log\n
+  Tests:    4 failed, 1 passed (10 assertions)

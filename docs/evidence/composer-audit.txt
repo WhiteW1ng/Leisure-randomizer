@@ -1,0 +1,3 @@
+$ cd my-site
+$ composer audit
+No security vulnerability advisories found.

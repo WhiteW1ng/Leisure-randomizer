@@ -1,0 +1,13 @@
+$ боевой профиль: значения конфигурации
+app.env=production  app.debug=false  session.secure=true  mail.default=smtp
+$ curl -si /no-such-page (404 без трассировки):
+HTTP/1.0 404 Not Found
+Content-Security-Policy: default-src 'self'; script-src 'self' 'nonce-VkKvbB5IJk7W9HoF0Hhn8A==' 'unsafe-eval'; style-src
+0
+$ curl -si /login (заголовки):
+HTTP/1.1 200 OK
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Referrer-Policy: strict-origin-when-cross-origin
+Set-Cookie: XSRF-TOKEN=…; expires=Thu, 10 Dec 2026 07:25:31 GMT; Max-Age=7200; path=/; secure; samesite=lax
+Set-Cookie: randomaizer-dosuga-session=…; expires=Thu, 10 Dec 2026 07:25:31 GMT; Max-Age=7200; path=/; secure; httponly; samesite=lax

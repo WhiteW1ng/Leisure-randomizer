@@ -1,0 +1,6 @@
+$ grep -c "new Function\|AsyncFunction" node_modules/alpinejs/dist/module.esm.js
+7
+$ grep -rl "x-data" resources/views | wc -l
+7
+$ grep -rhoE "(x-[a-z:.-]+|@[a-z.]+)=" resources/views | wc -l   # директив Alpine
+50

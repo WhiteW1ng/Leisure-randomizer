@@ -64,7 +64,7 @@
 Проверка командой из корня проекта (результат — пусто):
 
 ```
-grep -rn "UploadedFile\|->file(\|type=\"file\"\|hasFile\|enctype" app resources routes
+grep -rn "UploadedFile\|->file\|type=\"file\"\|hasFile\|enctype" app resources routes
 ```
 
 Пятишаговая функция загрузки не нужна. На случай, если кто-то отправит файл в обычную форму, есть тест `test_file_sent_to_form_is_ignored_and_not_stored`: файл `shell.php` не сохраняется ни на одном диске.

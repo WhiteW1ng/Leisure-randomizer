@@ -9,6 +9,6 @@
     <h1>403 — @if(403 == 403) Доступ запрещён @elseif(403 == 404) Страница не найдена @else Ошибка сервера @endif</h1>
     <p>@if(403 == 403) У вас нет разрешения на просмотр этой страницы. @elseif(403 == 404) Запрашиваемая страница не найдена. @else Произошла внутренняя ошибка. Попробуйте позже. @endif</p>
     <p><a href="{{ route('home') }}">На главную</a></p>
-    <p>Request ID: {{  ?? request()->attributes->get('request_id', 'unknown') }}</p>
+    <p>Request ID: {{ $requestId ?? request()->attributes->get('request_id', 'unknown') }}</p>
 </body>
 </html>

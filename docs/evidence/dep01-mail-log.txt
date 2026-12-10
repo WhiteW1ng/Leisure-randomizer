@@ -1,0 +1,7 @@
+$ MAIL_MAILER (из .env.example, локальный профиль):
+MAIL_MAILER=log
+passwords.sent
+$ grep -c "reset-password/" storage/logs/laravel.log  (ссылка с токеном в журнале при mailer=log):
+4
+$ вид строки (токен скрыт):
+reset-password/836566…[токен скрыт]

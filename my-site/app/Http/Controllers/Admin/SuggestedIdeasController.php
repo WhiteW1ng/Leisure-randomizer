@@ -85,17 +85,26 @@ class SuggestedIdeasController extends Controller
     // Отклонить идею
     public function reject($id)
     {
-        $idea = SuggestedIdea::findOrFail($id);
- 
-        if ($idea->status !== 'pending') {
-            return redirect()->back()->with('error', 'Эта идея уже рассмотрена.');
-        }
- 
-        $idea->update(['status' => 'rejected']);
- 
-        AdminLog::logAction('reject', 'SuggestedIdea', $idea->id, "Идея: {$idea->title}");
- 
-        return redirect()->back()->with('success', "Идея «{$idea->title}» отклонена.");
+        // Та же схема, что в approve(): блокировка строки + проверка статуса внутри транзакции,
+        // а сам UPDATE выполняется только пока заявка всё ещё pending (защита от гонки approve/reject)
+        return DB::transaction(function () use ($id) {
+            $idea = SuggestedIdea::whereKey($id)->lockForUpdate()->firstOrFail();
+
+            if ($idea->status !== 'pending') {
+                return redirect()->back()->with('error', 'Эта идея уже рассмотрена.');
+            }
+
+            $changed = SuggestedIdea::whereKey($idea->id)
+                ->where('status', 'pending')
+                ->update(['status' => 'rejected']);
+
+            if ($changed === 0) {
+                return redirect()->back()->with('error', 'Эта идея уже рассмотрена.');
+            }
+
+            AdminLog::logAction('reject', 'SuggestedIdea', $idea->id, "Идея: {$idea->title}");
+
+            return redirect()->back()->with('success', "Идея «{$idea->title}» отклонена.");
+        });
     }
 }
- 
