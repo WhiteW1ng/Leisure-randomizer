@@ -1,0 +1,35 @@
+$ php artisan package:discover   (в среде проверки composer-скрипт @php не нашёл обёртку: особенность среды, не проекта)
+  nunomaduro/collision .................................................. DONE
+  nunomaduro/termwind ................................................... DONE
+  pestphp/pest-plugin-laravel ........................................... DONE
+
+$ npm install
+npm notice New major version of npm available! 10.9.9 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+$ npm run build
+computing gzip size...
+public/build/manifest.json             0.33 kB │ gzip:  0.16 kB
+public/build/assets/app-Dwh9-per.css  37.23 kB │ gzip:  7.24 kB
+public/build/assets/app-RtO928pj.js   54.33 kB │ gzip: 19.13 kB
+
+✓ built in 1.35s
+$ php artisan test
+Error: unknown command "vendor/pestphp/pest/bin/pest" for "frankenphp"
+Run 'frankenphp --help' for usage.
+$ php vendor/bin/pest   (вместо php artisan test: artisan вызывает pest через PHP_BINARY, в среде это frankenphp)
+
+  at tests/Feature/Auth/RegistrationTest.php:17
+     13▕         'password' => 'password',
+     14▕         'password_confirmation' => 'password',
+     15▕     ]);
+     16▕ 
+  ➜  17▕     $this->assertAuthenticated();
+     18▕     $response->assertRedirect(route('dashboard', absolute: false));
+     19▕ });
+     20▕
+
+  Tests:    2 failed, 23 passed (56 assertions)
+  Duration: 1.83s
+

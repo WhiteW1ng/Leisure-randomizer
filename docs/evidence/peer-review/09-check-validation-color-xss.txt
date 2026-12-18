@@ -1,0 +1,8 @@
+### Пункт 5: валидация
+A пустое имя товара -> 302 (302 = возврат на форму с ошибкой валидации; товаров в БД после проверки: 0)
+A priority=hack -> 302
+
+### P-07: color и XSS
+A создаёт список color='red;x' (не hex) -> 302
+&lt;script&gt;alert(1)&lt;/script&gt;
+background-color: red;x20

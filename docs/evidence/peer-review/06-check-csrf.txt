@@ -1,0 +1,18 @@
+### Регистрация A и B
+register user_a -> 302
+register user_b -> 302
+### Пункт 2: CSRF — создание списка БЕЗ _token
+POST /lists без токена -> 419
+--- форма на странице /lists содержит _token?
+2
+### Пункт 2 (контроль): POST /lists с токеном
+token из страницы: YddhyQ...
+POST /lists с токеном -> 302
+      1 WithToken
+### Пункт 2 (уточнение): есть ли _token именно в форме «Создать список» (action=/lists)?
+form action=http://127.0.0.1:8000/logout  _token внутри: ДА
+form action=http://127.0.0.1:8000/lists  _token внутри: НЕТ
+form action=http://127.0.0.1:8000/lists/1  _token внутри: ДА
+### Результат отправки формы «как в браузере» (поля формы, без _token)
+POST /lists -> 419
+0

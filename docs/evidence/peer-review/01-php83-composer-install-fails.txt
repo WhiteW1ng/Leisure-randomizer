@@ -1,0 +1,19 @@
+# Среда: Ubuntu 24.04, PHP 8.3.6 (cli) (built: Nov 18 2026 23:42:07) (NTS), Composer version 2.7.1 2024-02-09 15:26:28
+# Каталог: shopping-list-main (распакованный архив), чистая копия
+$ composer install --no-interaction
+      2     - symfony/console v8.2.0 requires php >=8.4.1 -> your php version (8.3.6) does not satisfy that requirement.
+      1 Your lock file does not contain a compatible set of packages. Please run composer update.
+      1 Verifying lock file contents can be installed on current platform.
+      1 Installing dependencies from lock file (including require-dev)
+      1   Problem 9
+      1   Problem 8
+      1   Problem 7
+      1   Problem 6
+
+$ composer install --no-interaction (первые строки полного вывода)
+Installing dependencies from lock file (including require-dev)
+Verifying lock file contents can be installed on current platform.
+Your lock file does not contain a compatible set of packages. Please run composer update.
+
+  Problem 1
+    - symfony/clock is locked to version v8.2.0 and an update of this package was not requested.

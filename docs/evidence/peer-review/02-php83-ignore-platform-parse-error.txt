@@ -1,0 +1,26 @@
+$ composer install --no-interaction --ignore-platform-reqs
+Installing dependencies from lock file (including require-dev)
+Verifying lock file contents can be installed on current platform.
+Nothing to install, update or remove
+Generating optimized autoload files
+> Illuminate\Foundation\ComposerScripts::postAutoloadDump
+
+In Version.php line 48:
+                                       
+  syntax error, unexpected token "->"  
+                                       
+
+Exception trace:
+  at /home/claude/clean/vendor/phpunit/phpunit/src/Runner/Version.php:48
+ Composer\Autoload\{closure}() at /usr/share/php/Composer/Autoload/ClassLoader.php:427
+ Composer\Autoload\ClassLoader->loadClass() at n/a:n/a
+ class_exists() at /home/claude/clean/vendor/nunomaduro/collision/src/Adapters/Phpunit/Autoload.php:10
+ require() at /home/claude/clean/vendor/composer/autoload_real.php:39
+ {closure}() at /home/claude/clean/vendor/composer/autoload_real.php:43
+ ComposerAutoloaderInitb47d38442832e6c28bc2c1fbd02323c5::getLoader() at /home/claude/clean/vendor/autoload.php:25
+ require_once() at /home/claude/clean/vendor/laravel/framework/src/Illuminate/Foundation/ComposerScripts.php:50
+ Illuminate\Foundation\ComposerScripts::postAutoloadDump() at /usr/share/php/Composer/EventDispatcher/EventDispatcher.php:457
+ Composer\EventDispatcher\EventDispatcher->executeEventPhpScript() at /usr/share/php/Composer/EventDispatcher/EventDispatcher.php:264
+ Composer\EventDispatcher\EventDispatcher->doDispatch() at /usr/share/php/Composer/EventDispatcher/EventDispatcher.php:131
+ Composer\EventDispatcher\EventDispatcher->dispatchScript() at /usr/share/php/Composer/Autoload/AutoloadGenerator.php:454
+ Composer\Autoload\AutoloadGenerator->dump() at /usr/share/php/Composer/Installer.php:356

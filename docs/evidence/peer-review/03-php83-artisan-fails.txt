@@ -1,0 +1,5 @@
+$ composer install --no-interaction --no-dev --ignore-platform-reqs
+$ php artisan package:discover
+In Request.php line 119:
+  syntax error, unexpected token "{", expecting "," or ";"
+(vendor/laravel/framework: код требует PHP 8.4+, на PHP 8.3.6 приложение не загружается)

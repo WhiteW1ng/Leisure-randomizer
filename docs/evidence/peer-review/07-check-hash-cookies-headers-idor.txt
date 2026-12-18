@@ -1,0 +1,22 @@
+### Пункт 1: хеширование паролей (sqlite)
+{"test@example.com":"$2y$12$ len=60","user_a@example.com":"$2y$12$ len=60","user_b@example.com":"$2y$12$ len=60"}
+
+### Пункт 3: куки (заголовки Set-Cookie на /login)
+Set-Cookie: XSRF-TOKEN=<значение>; expires=Fri, 18 Dec 2026 13:16:05 GMT; Max-Age=7200; path=/; samesite=lax
+Set-Cookie: laravel-session=<значение>; expires=Fri, 18 Dec 2026 13:16:05 GMT; Max-Age=7200; path=/; httponly; samesite=lax
+
+### Пункт 7: заголовки безопасности (GET /login)
+Permissions-Policy: camera=(), microphone=(), geolocation=()
+Referrer-Policy: strict-origin-when-cross-origin
+Server: FrankenPHP Caddy
+X-Content-Type-Options: nosniff
+X-Frame-Options: SAMEORIGIN
+X-Powered-By: PHP/8.6.1
+
+### Пункт 4: IDOR. A создаёт список (id=1 уже есть), B открывает/меняет/удаляет чужое
+lists/1" lists/2" 
+A GET /lists/1 -> 200
+B GET /lists/1 (чужой) -> 404
+B DELETE /lists/1 (чужой) -> 404
+B POST /lists/1/items (чужой) -> 404
+A GET /lists/1 после попыток B -> 200
