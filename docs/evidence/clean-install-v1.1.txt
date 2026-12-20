@@ -1,0 +1,36 @@
+# Чистая установка release-v1.1 по README (автоматизированный прогон, Linux, 20.12.2026)
+# Среда: Ubuntu 24.04; без vendor, node_modules, .env, public/build, database.sqlite
+PHP 8.6.1 (cli) (built: Dec 18 2026 08:49:57) (NTS)
+Composer version 2.11.4 2026-12-09 16:36:26
+Node v22.24.0  npm 10.9.9
+
+$ composer install
+Installing dependencies from lock file (including require-dev)
+Verifying lock file contents can be installed on current platform.
+Package operations: 111 installs, 0 updates, 0 removals
+Generating optimized autoload files
+80 packages you are using are looking for funding.
+
+$ cp .env.example .env && php artisan key:generate
+
+
+$ touch database/database.sqlite && php artisan migrate --seed
+exit=0
+Ran migrations: 25
+
+$ npm ci && npm run build
+added 173 packages in 2s
+✓ built in 742ms
+
+$ php artisan test
+  Tests:    89 passed (431 assertions)
+  Duration: 2.62s
+
+$ composer validate
+./composer.json is valid
+
+$ php artisan serve
+GET / -> 200
+GET /login -> 200
+GET /register -> 200
+GET /catalog -> 200

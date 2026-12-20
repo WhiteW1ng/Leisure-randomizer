@@ -7,7 +7,7 @@
 - **Рудикова Ю.А.** — [@Colnovy](https://github.com/colnovy)
 - **Сашина А.А.** — [@alinapsih](https://github.com/alinasasina01-byte)
 
-## Что умеет сайт (версия `release-v1.0`)
+## Что умеет сайт (версия `release-v1.1`)
 - каталог занятий с фильтрами и пагинацией;
 - кнопка «Случайное занятие» (режимы «любое» и «по фильтрам»);
 - избранное и история (только свои, только для вошедших);
@@ -16,7 +16,7 @@
 - вход, регистрация, сброс пароля (Laravel Breeze) с ограничением попыток, security-журналом и защитными заголовками.
 
 ## Требования
-PHP 8.3+ (расширения: `mbstring`, `openssl`, `pdo_sqlite`, `sqlite3`, `tokenizer`, `xml`, `ctype`, `fileinfo`), Composer 2, Node.js 20.19+ (рекомендуется 22 LTS) и npm. База данных — SQLite (отдельный сервер БД не нужен).
+PHP 8.4.1+ (расширения: `mbstring`, `openssl`, `pdo_sqlite`, `sqlite3`, `tokenizer`, `xml`, `ctype`, `fileinfo`), Composer 2, Node.js 20.19+ (рекомендуется 22 LTS) и npm. На PHP 8.3 `composer install` не проходит: этого не позволяют пакеты из `composer.lock` (symfony/* требуют PHP ≥ 8.4.1). База данных — SQLite (отдельный сервер БД не нужен).
 
 ## Установка и запуск с нуля
 Все команды выполняются из каталога `my-site`.
@@ -52,7 +52,7 @@ php artisan serve
 Ожидаемый результат:
 - `php artisan migrate --seed` создаёт таблицы и наполняет каталог занятиями;
 - `npm run build` создаёт `public/build/` (без него страницы входа и регистрации отвечают ошибкой 500);
-- `php artisan test` — `Tests: 88 passed (428 assertions)`;
+- `php artisan test` — `Tests: 89 passed (431 assertions)`;
 - сайт открывается на `http://127.0.0.1:8000`.
 
 Администратора создаёт владелец сервиса вручную (поле `is_admin` из формы регистрации игнорируется — это проверяется тестом `test_registration_ignores_is_admin_from_request`):
@@ -82,4 +82,9 @@ php artisan config:cache && php artisan route:cache && php artisan view:cache
 php artisan test                                   
 php artisan test tests/Feature/AiAuditTest.php     
 ```
+
+## Что изменилось в v1.1
+- исправлено заявленное требование к PHP: `composer.json` и README теперь требуют PHP 8.4.1+ (раньше — 8.3+, при этом `composer.lock` на 8.3 не ставился); находка S-01;
+- добавлен тест `ReleaseConsistencyTest`, который не даёт снова разойтись версии PHP в `composer.json` и `composer.lock`;
+- обновлены `KNOWN-ISSUES.md` (сроки и статусы), `CLEAN-CLONE-CHECK.md`, `LLM-LOG.md`; добавлен итоговый доклад `FINAL.md`.
 

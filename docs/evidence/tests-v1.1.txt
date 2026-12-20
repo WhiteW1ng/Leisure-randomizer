@@ -1,0 +1,125 @@
+
+   PASS  Tests\Unit\ExampleTest
+  ✓ that true is true
+
+   PASS  Tests\Unit\ReleaseConsistencyTest
+  ✓ s01 composer json php is not lower than lock requirements
+
+   PASS  Tests\Feature\AiAuditTest
+  ✓ lar01 reject cannot overwrite a concurrent approve                   0.17s  
+  ✓ lar02 forgot password answers the same for known and unknown email   0.42s  
+  ✓ f01 csp weakened only by documented unsafe eval                      0.01s  
+  ✓ f02 f03 dep01 production env profile is safe
+  ✓ dep02 every env variant is ignored except examples
+
+   PASS  Tests\Feature\Auth\AuthenticationTest
+  ✓ login screen can be rendered                                         0.01s  
+  ✓ users can authenticate using the login screen                        0.01s  
+  ✓ users can not authenticate with invalid password                     0.21s  
+  ✓ users can logout                                                     0.01s  
+
+   PASS  Tests\Feature\Auth\EmailVerificationTest
+  ✓ email verification screen can be rendered                            0.01s  
+  ✓ email can be verified                                                0.01s  
+  ✓ email is not verified with invalid hash                              0.01s  
+
+   PASS  Tests\Feature\Auth\PasswordConfirmationTest
+  ✓ confirm password screen can be rendered                              0.01s  
+  ✓ password can be confirmed                                            0.01s  
+  ✓ password is not confirmed with invalid password                      0.21s  
+
+   PASS  Tests\Feature\Auth\PasswordResetTest
+  ✓ reset password link screen can be rendered                           0.01s  
+  ✓ reset password link can be requested                                 0.21s  
+  ✓ reset password screen can be rendered                                0.21s  
+  ✓ password can be reset with valid token                               0.22s  
+
+   PASS  Tests\Feature\Auth\PasswordUpdateTest
+  ✓ password can be updated                                              0.02s  
+  ✓ correct password must be provided to update password                 0.02s  
+
+   PASS  Tests\Feature\Auth\RegistrationTest
+  ✓ registration screen can be rendered                                  0.01s  
+  ✓ new users can register                                               0.01s  
+
+   PASS  Tests\Feature\CatalogFavoritesHistoryTest
+  ✓ catalog is public and shows only active ideas                        0.02s  
+  ✓ catalog filters                                                      0.01s  
+  ✓ catalog is paginated                                                 0.02s  
+  ✓ guest is redirected from favorites and toggle                        0.01s  
+  ✓ user can add and remove favorite                                     0.01s  
+  ✓ cannot favorite hidden idea                                          0.01s  
+  ✓ favorites are private to user                                        0.01s  
+  ✓ random idea is recorded in history for logged in user                0.02s  
+  ✓ guest roll is not recorded                                           0.01s  
+  ✓ history requires login and is private                                0.02s  
+  ✓ user can clear only own history                                      0.01s  
+  ✓ admin link visible only for admin                                    0.01s  
+  ✓ regular user cannot open moderation                                  0.01s  
+
+   PASS  Tests\Feature\ConfigSecurityTest
+  ✓ security headers are sent on every page                              0.02s  
+  ✓ csp forbids framing plugins and foreign sources                      0.01s  
+  ✓ inline scripts carry the nonce from the csp header                   0.01s  
+  ✓ hsts only over https                                                 0.01s  
+  ✓ session cookie is httponly and samesite                              0.01s  
+  ✓ session config is safe
+  ✓ every state changing form has csrf token                             0.01s  
+  ✓ csrf protection is not switched off
+  ✓ views have no inline event handlers
+  ✓ env example has no real secrets
+  ✓ env file is in gitignore
+
+   PASS  Tests\Feature\ExampleTest
+  ✓ the application returns a successful response                        0.01s  
+
+   PASS  Tests\Feature\InputValidationTest
+  ✓ registration rejects too long and too short values                   0.01s  
+  ✓ password of 9 characters is rejected and long phrase with spaces is… 0.01s  
+  ✓ registration ignores is admin from request                           0.01s  
+  ✓ login rejects oversized password                                     0.01s  
+  ✓ filter values are limited                                            0.01s  
+  ✓ page number must be an integer in range                              0.02s  
+  ✓ suggest shows human messages per field                               0.01s  
+  ✓ suggest title length boundaries                                      0.01s  
+  ✓ suggest rejects values not from reference lists                      0.02s  
+  ✓ suggest accepts valid idea and server sets service fields            0.01s  
+  ✓ suggest form page shows all errors in one list                       0.01s  
+  ✓ file sent to form is ignored and not stored                          0.02s  
+  ✓ non numeric ids in urls give 404                                     0.01s  
+  ✓ status outside the whitelist cannot be saved
+  ✓ suggested status outside the whitelist cannot be saved               0.01s  
+
+   PASS  Tests\Feature\ProfileTest
+  ✓ profile page is displayed                                            0.02s  
+  ✓ profile information can be updated                                   0.01s  
+  ✓ email verification status is unchanged when the email address is un… 0.01s  
+  ✓ user can delete their account                                        0.01s  
+  ✓ correct password must be provided to delete account                  0.01s  
+
+   PASS  Tests\Feature\RandomIdeaTest
+  ✓ home page is public and has buttons                                  0.01s  
+  ✓ random button returns active idea only                               0.06s  
+  ✓ filters limit the choice                                             0.05s  
+  ✓ any mode ignores selected filters                                    0.01s  
+  ✓ message when nothing found                                           0.01s  
+  ✓ bad mode is rejected                                                 0.01s  
+  ✓ html in idea is escaped                                              0.01s  
+  ✓ guest cannot open suggest form and is sent to login                  0.01s  
+  ✓ logged in user can open suggest form                                 0.01s  
+  ✓ home is the only main page and dashboard is gone                     0.02s  
+
+   PASS  Tests\Feature\SecurityAuditTest
+  ✓ sql payload in filter is treated as data                             0.02s  
+  ✓ sql payload in catalog filter is treated as data                     0.01s  
+  ✓ script in idea title is escaped in catalog                           0.01s  
+  ✓ script in suggested idea is escaped for admin                        0.01s  
+  ✓ suggest rejects unknown filter value and long text                   0.01s  
+  ✓ suggest ignores status and user id from request                      0.01s  
+  ✓ regular user cannot approve                                          0.01s  
+  ✓ repeated approve does not create duplicate idea                      0.01s  
+  ✓ reviewed idea cannot be rejected afterwards                          0.01s  
+
+  Tests:    89 passed (431 assertions)
+  Duration: 2.69s
+

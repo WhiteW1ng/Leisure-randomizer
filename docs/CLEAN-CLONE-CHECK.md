@@ -51,3 +51,36 @@ GET /  /login  /register  /catalog -> 200
 <p>Request ID: {{ $requestId ?? request()->attributes->get('request_id', 'unknown') }}</p>
 ```
 
+---
+
+# Проверка чистого клона для `release-v1.1`
+
+## 4. Проверка вторым человеком 
+
+Порядок: новая пустая папка → `git clone <репозиторий>` → `git checkout release-v1.1` → шаги раздела «Установка и запуск с нуля» из `README.md` без каких-либо дополнительных действий.
+
+| Шаг README | Результат |
+|---|---|
+| `composer install` | ок |
+| `.env`, `php artisan key:generate` | ок |
+| `database/database.sqlite`, `php artisan migrate --seed` | ок |
+| `npm ci`, `npm run build` | ок |
+| `php artisan test` | 89 passed (431 assertions) |
+| `php artisan serve`, открыть `http://127.0.0.1:8000` | главная открывается, вход и регистрация работают |
+
+Скриншот работающего сайта после чистой установки: `docs/screenshots/v1.1-clean-clone.png` 
+
+Что изменилось между v1.0 и v1.1 в коде: только `composer.json` (требование к PHP), `composer.lock` (хеш и platform) и новый тест `ReleaseConsistencyTest`.
+
+## 5. Автоматизированный прогон в чистой среде (дополнительно)
+Чистая папка без `vendor`, `node_modules`, `.env`, `public/build` и базы; PHP 8.6.1, Composer 2.11.4, Node 22+, Linux (Ubuntu 24.04). Полный вывод — `docs/evidence/clean-install-v1.1.txt`.
+
+```
+composer install      -> по composer.lock, ок
+php artisan migrate --seed -> выполнено
+npm ci && npm run build -> built
+php artisan test      -> Tests: 89 passed (431 assertions)
+GET /  /login  /register  /catalog -> 200
+```
+Прогон на PHP 8.3 не делался: именно из-за него исправлена находка S-01. Тест `ReleaseConsistencyTest` при старом значении `^8.3` падает с сообщением, что `symfony/clock` требует PHP 8.4.1.
+
